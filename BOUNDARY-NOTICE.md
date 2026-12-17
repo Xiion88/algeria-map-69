@@ -15,3 +15,7 @@ The app-code license does not cover any third-party dataset, including the embed
 
 - Rail lines: © OpenStreetMap contributors, ODbL 1.0; simplified for display by the original map authors. Station records: GeoAlgeria, citing OpenStreetMap and Wikidata. See https://geoalgeria.com/sources and https://geoalgeria.com/ferroviaire.
 - Where identified as Global Dam Watch in the embedded records, dam coordinates originate from the Global Dam Watch database (CC BY): https://www.globaldamwatch.org/database and https://doi.org/10.1038/s41597-024-03752-9. The original map also cites ANBT for capacity figures and OpenStreetMap for some locations. This update preserves the original records and does not claim an open license for ANBT materials. Exact source revisions were not included in the original map.
+
+## Commune boundaries
+
+The commune view contains all 1,541 outlines from GeoAlgeria, revision [5acaf6ba](https://github.com/yasserstudio/geoalgeria/commit/5acaf6ba2a7ce80542e54c29140033f0f6b9f9fe). The source data lives in the repository's commune-boundary GeoJSON. The map uses projected, display-grade SVG geometry retaining the administrative codes and Arabic/French names, grouped by the 69 parent wilayas. © OpenStreetMap contributors, ODbL 1.0. The projected geometry used to render the map is included in the self-contained HTML as `COMMUNES`; its separate database rights are not granted by the MIT app-code license.

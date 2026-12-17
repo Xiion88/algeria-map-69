@@ -255,13 +255,20 @@ main>*{min-inline-size:0}.controls{grid-area:controls}.info{grid-area:detail;mar
 #communeMap{direction:ltr;background:var(--mapbg1);border:1px solid var(--line);border-radius:12px;cursor:default;touch-action:pan-y}
 .commune-region{fill:var(--land);stroke:var(--lbl);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;outline:none}.commune-region:hover,.commune-region:focus-visible{fill:var(--land-hover);stroke:var(--accent);stroke-width:2}.commune-region.selected{fill:var(--accent);stroke:var(--ink);stroke-width:1.6}.commune-outer{fill:none;stroke:var(--lbl);stroke-width:1.1;vector-effect:non-scaling-stroke;pointer-events:none}
 #btnCommunes[aria-pressed="true"]{border-color:var(--accent)}
+
+.topbar #btnTheme{inline-size:40px;block-size:38px;padding:0;display:inline-grid;place-items:center;border-radius:999px;color:var(--accent);line-height:1;flex:none}
+.topbar #btnTheme svg{display:block}
+.topbar #btnTheme:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar #btnTheme[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+#footer{padding-block:8px 20px}#officialSources,#damCredit a{color:var(--muted);text-underline-offset:3px}
+#damCredit{padding:0 10px 6px;font-size:10px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="topbar">
   <button id="btn3d" type="button">3D</button>
   <button id="btnLang" type="button">Français</button>
-  <button id="btnTheme" type="button" aria-label="الوضع الليلي">🌙</button>
+  <button id="btnTheme" type="button" aria-label="الوضع الليلي"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg></button>
 </div>
 <header>
   <h1 id="hTitle">خريطة الجزائر <span class="accent">الإدارية</span></h1>
@@ -294,7 +301,7 @@ main>*{min-inline-size:0}.controls{grid-area:controls}.info{grid-area:detail;mar
   </section>
 
   <section class="mapwrap" aria-label="خريطة الجزائر">
-    <div id="communeStage" hidden><div class="commune-bar"><div><strong id="communeHeading"></strong><label id="lblCommune" for="communeSelect">اختر البلدية</label></div><button id="closeCommunes" type="button">الخريطة الكاملة</button></div><select id="communeSelect"></select><div class="commune-pick" id="communePick" aria-live="polite"></div><svg id="communeMap" viewBox="0 0 640 640" role="group" aria-label="البلديات"><g id="communePaths"></g></svg><p class="commune-credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://github.com/yasserstudio/geoalgeria/commit/5acaf6ba">GeoAlgeria</a></p></div>
+    <div id="communeStage" hidden><div class="commune-bar"><div><strong id="communeHeading"></strong><label id="lblCommune" for="communeSelect">اختر البلدية</label></div><button id="closeCommunes" type="button">الخريطة الكاملة</button></div><select id="communeSelect"></select><div class="commune-pick" id="communePick" aria-live="polite"></div><svg id="communeMap" viewBox="0 0 640 640" role="group" aria-label="البلديات"><g id="communePaths"></g></svg><p class="commune-credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> · <a href="https://github.com/yasserstudio/geoalgeria/commit/5acaf6ba">GeoAlgeria</a></p></div>
     <div id="wilayaMapStage"><svg id="map" viewBox="0 0 1000 977.3" role="group" aria-label="خريطة تفاعلية لولايات الجزائر التسع والستين">
       <g id="extrude" class="extrude"></g>
       <g id="lands"></g>
@@ -312,28 +319,13 @@ main>*{min-inline-size:0}.controls{grid-area:controls}.info{grid-area:detail;mar
       <button id="zoomOut" type="button" aria-label="تصغير">−</button>
     </div>
     <div class="legend" id="damLegend"><span class="dot"></span>سد مستغل · <span class="dot uc"></span>قيد الإنجاز — حجم النقطة حسب السعة · خط مستغل، <span style="color:#e8590c;font-weight:800">- -</span> قيد الإنجاز، ○ محطة</div>
+    <div id="damCredit" hidden><a href="https://www.globaldamwatch.org/database">Global Dam Watch</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
     </div>
   </section>
 <section class="panel info" id="info" aria-live="polite"></section>
 </main>
 
-<footer id="footer">
-  <b>المصادر والمنهجية:</b>
-  الترقيم والأسماء حسب القانون <bdi>26-06</bdi> (الجريدة الرسمية عدد 25، 5 أفريل 2026) والمرسوم الرئاسي <bdi>26-206</bdi> (الجريدة الرسمية عدد 40، 3 جوان 2026)؛
-  الولايات الجديدة 59–69 انبثقت من عشر ولايات أم، والفترة الانتقالية تنتهي في 31 ديسمبر 2026.
-  الحدود من مشروع GeoAlgeria، مذابة من حدود البلديات في OpenStreetMap ‏(© OpenStreetMap contributors، رخصة ODbL 1.0) — ليست حدودًا مرسومة تقديريًا،
-  وبلدية البرمة محسوبة ضمن ولاية ورقلة (30) طبقًا للأمرية 21-03.
-  <b>المساحة تقريبية</b> ومحسوبة جيوديسيًا من الحدود الجديدة نفسها، لا من أرقام قديمة منشورة.
-  عدد السكان <b>تقدير لسنة 2025</b> من بيانات WorldPop عبر منصة data-dz، وليس إحصاءً رسميًا.
-  <b>السدود:</b> القائمة والسعة من بطاقات الوكالة الوطنية للسدود والتحويلات (ANBT) الرسمية وقائمة سدود الجزائر،
-  والوكالة تسيّر رسميًا 82 سدًا بطاقة تخزين تفوق 8.6 مليار م³ (تصريح وزير الري، ديسمبر 2026)؛ القائمة هنا 96 منشأة تشمل سدودًا جوفية وقيد الإنجاز.
-  مواقع النقاط من قاعدة Global Dam Watch العالمية وOpenStreetMap، وكل سد منسوب لولايته حسب حدود 2026؛
-  السدود التي لم يتأكد موقعها تظهر في قائمة ولايتها دون نقطة على الخريطة.
-  <b>السكة الحديدية:</b> الخطوط من OpenStreetMap (© OpenStreetMap contributors، ODbL) مبسّطة للعرض،
-  والمحطات (427 محطة SNTF) من بيانات GeoAlgeria (Wikidata + OpenStreetMap)؛
-  رسميًا تستغل SNTF شبكة تفوق 5,600 كلم وحوالي 500 محطة وموقف (أرقام SNTF الرسمية).
-  عدد الدوائر والبلديات من بيانات GeoAlgeria المحدّثة بعد إصلاح 2026 (المجموع: 551 دائرة و1,541 بلدية).
-</footer>
+<footer id="footer"><a id="officialSources" href="https://www.joradp.dz/FTP/JO-FRANCAIS/2026/F2026040.pdf">المصادر الرسمية</a></footer>
 
 <script>
 "use strict";
@@ -569,6 +561,7 @@ RAIL.stations.forEach((s, i) => {
 });
 function syncLegend() {
   document.getElementById("damLegend").classList.toggle("show", damsOn || railOn);
+  document.getElementById("damCredit").hidden = !damsOn;
 }
 btnRail.addEventListener("click", () => {
   railOn = !railOn;
@@ -779,12 +772,10 @@ function drawCommunes(){const group=COMMUNES[pad(selected)];const c=nc();if(!gro
 function openCommunes(){if(!selected)return; if(window.__glOn)getMapNode('btn3d').click();communeMode=true;communeStage.hidden=false;getMapNode('wilayaMapStage').hidden=true;btnCommunes.setAttribute('aria-pressed','true');btnCommunes.textContent=nc().hide;drawCommunes();}
 btnCommunes.addEventListener('click',()=>{if(communeMode)closeCommuneView();else openCommunes();});getMapNode('closeCommunes').addEventListener('click',closeCommuneView);communeSelect.addEventListener('change',()=>markCommune(communeSelect.value));
 for(const id of ['btnDams','btnRail'])getMapNode(id).addEventListener('click',closeCommuneView);
-function themeCopy(){const b=getMapNode('btnTheme'),dark=document.documentElement.dataset.theme==='dark';b.textContent=dark?nc().day:nc().night;b.setAttribute('aria-label',b.textContent);b.setAttribute('aria-pressed',String(dark));}
+function themeCopy(){const b=getMapNode('btnTheme'),dark=document.documentElement.dataset.theme==='dark';const label=dark?nc().day:nc().night;b.setAttribute('aria-label',label);b.title=label;b.setAttribute('aria-pressed',String(dark));}
 function translateNew(){const c=nc();getMapNode('lblSearch').textContent=c.search;mapQuery.placeholder=c.example;mapResults.setAttribute('aria-label',c.results);btnCommunes.textContent=communeMode?c.hide:c.communes;getMapNode('lblCommune').textContent=c.choose;getMapNode('closeCommunes').textContent=c.hide;if(!mapResults.hidden)showSearch(false);if(communeMode)drawCommunes();themeCopy();}
 
 /* اللغة والوضع الليلي */
-const footerAr = document.getElementById("footer").innerHTML;
-const footerFr = "<b>Sources et méthode :</b>\n  Numérotation et noms selon la loi <bdi>26-06</bdi> (Journal officiel n° 25, 5 avril 2026) et le décret présidentiel <bdi>26-206</bdi> (Journal officiel n° 40, 3 juin 2026) ;\n  les nouvelles wilayas 59–69 sont issues de dix wilayas mères, période transitoire jusqu’au 31 décembre 2026.\n  Limites du projet GeoAlgeria, dissoutes à partir des limites communales d’OpenStreetMap (© OpenStreetMap contributors, licence ODbL 1.0) — pas de limites dessinées à main levée,\n  et la commune d’El Borma est comptée dans la wilaya d’Ouargla (30) selon l’ordonnance 21-03.\n  <b>Superficie approximative</b>, calculée géodésiquement à partir des nouvelles limites, pas d’anciens chiffres publiés.\n  Population : <b>estimation 2025</b> WorldPop via la plateforme data-dz, pas un recensement officiel.\n  <b>Barrages :</b> liste et capacités des fiches officielles de l’Agence nationale des barrages et transferts (ANBT) et de la liste des barrages d’Algérie ;\n  l’ANBT gère officiellement 82 barrages pour plus de 8,6 milliards de m³ (déclaration du ministre de l’Hydraulique, décembre 2026) ; la liste ici compte 96 ouvrages, y compris souterrains et en construction.\n  Positions des points : base mondiale Global Dam Watch et OpenStreetMap, chaque barrage rattaché à sa wilaya selon les limites de 2026 ;\n  les barrages sans emplacement confirmé figurent dans la liste de leur wilaya sans point sur la carte.\n  <b>Chemin de fer :</b> lignes OpenStreetMap (© OpenStreetMap contributors, ODbL) simplifiées pour l’affichage,\n  gares (427 gares SNTF) des données GeoAlgeria (Wikidata + OpenStreetMap) ;\n  officiellement la SNTF exploite un réseau de plus de 5 600 km et environ 500 gares et haltes (chiffres officiels SNTF).\n  Daïras et communes : données GeoAlgeria à jour après la réforme de 2026 (total : 551 daïras et 1 541 communes).";
 function applyLang() {
   document.documentElement.lang = lang;
   document.documentElement.dir = L().dir;
@@ -803,7 +794,7 @@ function applyLang() {
   btnRail.textContent = "" + (railOn ? L().hideRail : L().showRail);
   document.getElementById("mapHint").textContent = window.__glOn ? L().hint3d : L().hint;
   document.getElementById("damLegend").innerHTML = L().legend;
-  document.getElementById("footer").innerHTML = lang === "fr" ? footerFr : footerAr;
+  document.getElementById("officialSources").textContent = lang === "fr" ? "Sources officielles" : "المصادر الرسمية";
   document.getElementById("btnLang").textContent = lang === "fr" ? "العربية" : "Français";
   translateNew();
   buildSelect();

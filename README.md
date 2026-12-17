@@ -55,3 +55,9 @@
 - حدود الولايات: © OpenStreetMap contributors، [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 - تجميع بيانات GeoAlgeria: MIT.
 - خط Readex Pro: [SIL Open Font License 1.1](https://openfontlicense.org/).
+
+## الوضع الليلي واللغة الفرنسية
+
+- زر 🌙/☀️ في الأعلى للتبديل بين الوضع الليلي والنهاري.
+- زر Français/العربية لتبديل لغة الواجهة كاملة (أسماء الولايات والسدود والمحطات والمصادر) مع اتجاه LTR في الفرنسية.
+- الاختيار يُحفظ في المتصفح ويُسترجع عند الفتح الموالي.
